@@ -1,0 +1,167 @@
+// SII provisioning from the STM32: see sii_provision.h.
+// Wiring (EaserCAT 4000 THCAD reader test, wires): PB8 -> EEPROM SCL,
+// PB9 -> EEPROM SDA, PB0 -> LAN9252 ~RST. The EEPROM pins of the LAN9252
+// are open-drain (datasheet DS00001909C, table 3-11), so the bus is shared
+// safely; holding ~RST keeps the LAN9252 (and a master) off it meanwhile.
+#include <Arduino.h>
+#include <Wire.h>
+#include "sii_provision.h"
+#include "sii_image.h"
+
+#ifndef SII_PIN_SDA // the pins may be set with -D (tests: unconnected pins)
+#define SII_PIN_SDA PB9
+#define SII_PIN_SCL PB8
+#define SII_PIN_RST PB0
+#endif
+#define SII_EEPROM_ADDR 0x50 // AT24CS32, A0-A2 to GND
+#define SII_CHUNK 16         // within a 32-byte page, within Wire's buffer
+#define SII_BACKUP_LEN 4096  // AT24CS32: 32 kbit
+
+volatile struct sii_status sii_prov;
+uint8_t sii_backup[SII_BACKUP_LEN];
+
+static TwoWire siiWire(SII_PIN_SDA, SII_PIN_SCL);
+
+static uint8_t crc8(const uint8_t *b, int n)
+{
+    uint8_t c = 0xFF;
+    for (int i = 0; i < n; i++) {
+        c ^= b[i];
+        for (int k = 0; k < 8; k++)
+            c = (c & 0x80) ? (uint8_t)((c << 1) ^ 0x07) : (uint8_t)(c << 1);
+    }
+    return c;
+}
+
+static bool eeprom_read(uint16_t addr, uint8_t *buf, uint16_t len)
+{
+    while (len > 0) {
+        uint8_t n = len > SII_CHUNK ? SII_CHUNK : len;
+        siiWire.beginTransmission(SII_EEPROM_ADDR);
+        siiWire.write((uint8_t)(addr >> 8));
+        siiWire.write((uint8_t)addr);
+        if (siiWire.endTransmission(false) != 0)
+            return false;
+        if (siiWire.requestFrom((uint8_t)SII_EEPROM_ADDR, n) != n)
+            return false;
+        for (uint8_t i = 0; i < n; i++)
+            buf[i] = siiWire.read();
+        addr += n;
+        buf += n;
+        len -= n;
+    }
+    return true;
+}
+
+// Waits for the EEPROM's internal write cycle (max 5 ms) by polling for
+// an acknowledge.
+static bool eeprom_wait(void)
+{
+    uint32_t t0 = millis();
+    while (millis() - t0 < 20) {
+        siiWire.beginTransmission(SII_EEPROM_ADDR);
+        if (siiWire.endTransmission() == 0)
+            return true;
+    }
+    return false;
+}
+
+static bool eeprom_write(uint16_t addr, const uint8_t *buf, uint16_t len)
+{
+    while (len > 0) {
+        uint8_t n = len > SII_CHUNK ? SII_CHUNK : len;
+        siiWire.beginTransmission(SII_EEPROM_ADDR);
+        siiWire.write((uint8_t)(addr >> 8));
+        siiWire.write((uint8_t)addr);
+        siiWire.write(buf, n);
+        if (siiWire.endTransmission() != 0 || !eeprom_wait())
+            return false;
+        addr += n;
+        buf += n;
+        len -= n;
+    }
+    return true;
+}
+
+static int32_t provision(void)
+{
+    if (!eeprom_read(0, sii_backup, SII_BACKUP_LEN))
+        return SII_NO_EEPROM;
+    for (int i = 0; i < 16; i++)
+        sii_prov.before[i] = sii_backup[i];
+
+#ifdef SII_TEST_BLANK
+    // Test build: make the EEPROM look factory-new, then stop.
+    static uint8_t blank[SII_CHUNK];
+    memset(blank, 0xFF, sizeof blank);
+    for (uint16_t a = 0; a < SII_BACKUP_LEN; a += SII_CHUNK)
+        if (!eeprom_write(a, blank, SII_CHUNK))
+            return SII_WRITE_FAILED;
+    sii_prov.written = SII_BACKUP_LEN;
+    return SII_BLANKED;
+#else
+    if (crc8(sii_backup, 14) == sii_backup[14])
+        return SII_VALID;
+    if (!eeprom_write(0, SII_IMAGE, SII_IMAGE_LEN))
+        return SII_WRITE_FAILED;
+    sii_prov.written = SII_IMAGE_LEN;
+    static uint8_t check[SII_IMAGE_LEN];
+    if (!eeprom_read(0, check, SII_IMAGE_LEN))
+        return SII_VERIFY_FAILED;
+    for (uint16_t i = 0; i < SII_IMAGE_LEN; i++)
+        if (check[i] != SII_IMAGE[i]) {
+            sii_prov.first_bad = i;
+            return SII_VERIFY_FAILED;
+        }
+    return SII_WRITTEN;
+#endif
+}
+
+// True when both bus lines have their external pull-ups, i.e. the STM32
+// is wired to the EEPROM: the 2 kohm pull-ups beat the pins' own ~40 kohm
+// pull-downs. Unwired pins read low, and the I2C block is never started
+// on floating lines.
+static bool wired(void)
+{
+    pinMode(SII_PIN_SDA, INPUT_PULLDOWN);
+    pinMode(SII_PIN_SCL, INPUT_PULLDOWN);
+    delayMicroseconds(50);
+    bool high = digitalRead(SII_PIN_SDA) && digitalRead(SII_PIN_SCL);
+    pinMode(SII_PIN_SDA, INPUT);
+    pinMode(SII_PIN_SCL, INPUT);
+    return high;
+}
+
+void sii_provision(void)
+{
+    uint32_t t0 = millis();
+    sii_prov.magic = 0;
+    sii_prov.written = 0;
+    sii_prov.first_bad = 0;
+
+    // Hold the LAN9252 in reset: it then leaves the EEPROM bus alone and
+    // its link stays down, so no master reads the SII meanwhile.
+    pinMode(SII_PIN_RST, OUTPUT_OPEN_DRAIN);
+    digitalWrite(SII_PIN_RST, LOW);
+    delay(2);
+
+    // Checked with the LAN9252 in reset, so that its own EEPROM load at
+    // power-up cannot make a line read low. A card without the wires is
+    // left alone (pulling an unconnected reset pin does nothing).
+    if (!wired()) {
+        sii_prov.result = SII_NOT_WIRED;
+    } else {
+        siiWire.begin();
+        siiWire.setClock(400000);
+        sii_prov.result = provision();
+        siiWire.end();
+    }
+
+    // Let go of the bus and the reset; the pull-ups take over and the
+    // LAN9252 loads the EEPROM.
+    pinMode(SII_PIN_SDA, INPUT);
+    pinMode(SII_PIN_SCL, INPUT);
+    pinMode(SII_PIN_RST, INPUT);
+    sii_prov.ms = millis() - t0;
+    sii_prov.magic = 0x53494950;
+}
