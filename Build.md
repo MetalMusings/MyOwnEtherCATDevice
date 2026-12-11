@@ -41,7 +41,7 @@ Serial port - USB
 Connect the STLINK/V2 unit and the serial port. The serial port will provide 5V, you don't need to see the serial output (there isn't any).
 
 Ax58100\
-Red led status - Blinking pattern means succesful read of eeprom
+Red led status - Blinking pattern means successful read of eeprom
 Gree led status - Blinking pattern indicates EtherCAT state (init, op, etc.)
 
 LAN9252\
