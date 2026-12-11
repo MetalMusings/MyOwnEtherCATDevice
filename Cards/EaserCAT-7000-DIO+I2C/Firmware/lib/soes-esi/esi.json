@@ -66,7 +66,7 @@
           {
             "name": "OhmicSensingSetupTime",
             "dtype": "UNSIGNED16",
-            "value": "100",
+            "value": "10",
             "access": "RW",
             "data": "&Obj.Settings_Unit1.OhmicSensingSetupTime"
           },
@@ -112,7 +112,7 @@
           {
             "name": "OhmicSensingSetupTime",
             "dtype": "UNSIGNED16",
-            "value": "100",
+            "value": "10",
             "access": "RW",
             "data": "&Obj.Settings_Unit2.OhmicSensingSetupTime"
           },

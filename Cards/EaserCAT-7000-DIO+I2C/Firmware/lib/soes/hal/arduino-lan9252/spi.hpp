@@ -10,7 +10,7 @@
 #define SPIX_ESC                          SPI1
 //#define SPIX_ESC_SPEED                    18000000
 #define SPIX_ESC_SPEED                    50000000
-#define ESC_GPIO_Pin_CS                   PC4
+#define ESC_GPIO_Pin_CS                   PC4  // SPI_CS: U6 pin 33 (PC4) in the schematic; PA4 is not connected
 
 #define DUMMY_BYTE 0xFF
 

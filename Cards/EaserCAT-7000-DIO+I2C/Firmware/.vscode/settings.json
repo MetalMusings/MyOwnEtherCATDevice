@@ -17,7 +17,8 @@
         "string_view": "cpp",
         "initializer_list": "cpp",
         "memory": "cpp",
-        "random": "cpp"
+        "random": "cpp",
+        "queue": "cpp"
     },
     "C_Cpp.errorSquiggles": "disabled",
     "cmake.configureOnOpen": false

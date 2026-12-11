@@ -1422,7 +1422,7 @@
                   <SubItem>
                     <Name>OhmicSensingSetupTime</Name>
                     <Info>
-                      <DefaultValue>100</DefaultValue>
+                      <DefaultValue>10</DefaultValue>
                     </Info>
                   </SubItem>
                   <SubItem>
@@ -1468,7 +1468,7 @@
                   <SubItem>
                     <Name>OhmicSensingSetupTime</Name>
                     <Info>
-                      <DefaultValue>100</DefaultValue>
+                      <DefaultValue>10</DefaultValue>
                     </Info>
                   </SubItem>
                   <SubItem>

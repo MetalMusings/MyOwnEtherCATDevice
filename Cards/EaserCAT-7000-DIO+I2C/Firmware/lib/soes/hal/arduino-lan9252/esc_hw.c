@@ -122,7 +122,6 @@ static void ESC_read_csr (uint16_t address, void *buf, uint16_t len)
 
    value = (ESC_CSR_CMD_READ | ESC_CSR_CMD_SIZE(len) | address);
    lan9252_write_32(ESC_CSR_CMD_REG, value);
-
    do
    {
       value = lan9252_read_32(ESC_CSR_CMD_REG);
@@ -336,7 +335,12 @@ void ESC_read (uint16_t address, void *buf, uint16_t len)
          address += size;
       }
    }
-   /* To mimic the ET1100 always providing AlEvent on every read or write */
+   /* To mimic the ET1100 always providing AlEvent on every read or write.
+    * Not after the process data (DIG_process): nothing there looks at
+    * ESCvar.ALevent, and the next register access reads it again; it costs
+    * ~12 us a time on the SPI. */
+   if (address == ESC_SM2_sma || address == ESC_SM3_sma)
+      return;
    ESC_read_csr(ESCREG_ALEVENT,(void *)&ESCvar.ALevent,sizeof(ESCvar.ALevent));
    ESCvar.ALevent = etohs (ESCvar.ALevent);
 
@@ -392,7 +396,10 @@ void ESC_write (uint16_t address, void *buf, uint16_t len)
       }
    }
 
-   /* To mimic the ET1x00 always providing AlEvent on every read or write */
+   /* To mimic the ET1x00 always providing AlEvent on every read or write
+    * (not after the process data: see ESC_read) */
+   if (address == ESC_SM2_sma || address == ESC_SM3_sma)
+      return;
    ESC_read_csr(ESCREG_ALEVENT,(void *)&ESCvar.ALevent,sizeof(ESCvar.ALevent));
    ESCvar.ALevent = etohs (ESCvar.ALevent);
 }
