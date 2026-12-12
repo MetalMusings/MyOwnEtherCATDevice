@@ -22,6 +22,16 @@ uint8_t sii_backup[SII_BACKUP_LEN];
 
 static TwoWire siiWire(SII_PIN_SDA, SII_PIN_SCL);
 
+// Byte offsets in the SII header (ETG.1000.6 table 16).
+#define SII_VENDOR 0x10
+#define SII_PRODUCT 0x14
+#define SII_REVISION 0x18
+
+static uint32_t get32(const uint8_t *b)
+{
+    return b[0] | b[1] << 8 | b[2] << 16 | (uint32_t)b[3] << 24;
+}
+
 static uint8_t crc8(const uint8_t *b, int n)
 {
     uint8_t c = 0xFF;
@@ -100,20 +110,35 @@ static int32_t provision(void)
     sii_prov.written = SII_BACKUP_LEN;
     return SII_BLANKED;
 #else
-    if (crc8(sii_backup, 14) == sii_backup[14])
-        return SII_VALID;
-    if (!eeprom_write(0, SII_IMAGE, SII_IMAGE_LEN))
+    // What to write: the image, with the card's station alias (word 4)
+    // kept when the SII is rewritten for a new revision.
+    static uint8_t image[SII_IMAGE_LEN];
+    memcpy(image, SII_IMAGE, SII_IMAGE_LEN);
+    bool update = false;
+    if (crc8(sii_backup, 14) == sii_backup[14]) {
+        sii_prov.revision_before = get32(sii_backup + SII_REVISION);
+        if (get32(sii_backup + SII_VENDOR) != get32(image + SII_VENDOR) ||
+            get32(sii_backup + SII_PRODUCT) != get32(image + SII_PRODUCT))
+            return SII_FOREIGN;
+        if (get32(sii_backup + SII_REVISION) == get32(image + SII_REVISION))
+            return SII_VALID;
+        image[8] = sii_backup[8];
+        image[9] = sii_backup[9];
+        image[14] = crc8(image, 14);
+        update = true;
+    }
+    if (!eeprom_write(0, image, SII_IMAGE_LEN))
         return SII_WRITE_FAILED;
     sii_prov.written = SII_IMAGE_LEN;
     static uint8_t check[SII_IMAGE_LEN];
     if (!eeprom_read(0, check, SII_IMAGE_LEN))
         return SII_VERIFY_FAILED;
     for (uint16_t i = 0; i < SII_IMAGE_LEN; i++)
-        if (check[i] != SII_IMAGE[i]) {
+        if (check[i] != image[i]) {
             sii_prov.first_bad = i;
             return SII_VERIFY_FAILED;
         }
-    return SII_WRITTEN;
+    return update ? SII_UPDATED : SII_WRITTEN;
 #endif
 }
 
@@ -138,6 +163,7 @@ void sii_provision(void)
     sii_prov.magic = 0;
     sii_prov.written = 0;
     sii_prov.first_bad = 0;
+    sii_prov.revision_before = 0;
 
     // Hold the LAN9252 in reset: it then leaves the EEPROM bus alone and
     // its link stays down, so no master reads the SII meanwhile.
