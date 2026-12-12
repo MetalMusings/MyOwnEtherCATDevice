@@ -1,14 +1,26 @@
-# PlatformIO pre-script: lib/soes/eeprom.bin -> src/sii_image.h.
+# PlatformIO pre-script: lib/soes-esi/eeprom.bin (or lib/soes/) -> src/sii_image.h.
 # The image is cut after the category list's end marker (0xFFFF) and
 # rounded up to 16 bytes; the build fails if the header CRC is wrong.
+# The firmware rewrites a card's SII when its revision number differs from
+# the image's, so the build also fails when:
+# - the revision numbers in eeprom.bin, the ESI file and object 0x1018:03
+#   (objectlist.c) differ;
+# - the image changed but the revision did not (sii_image.lock holds the
+#   last image's revision and checksum; raise RevisionNo in esi.json and
+#   regenerate eeprom.bin, the ESI file and objectlist.c).
+import hashlib
 import os
+import re
 try:
     Import("env")  # noqa: F821 (PlatformIO)
     root = env["PROJECT_DIR"]  # noqa: F821
 except NameError:
     root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
-src = os.path.join(root, "lib", "soes", "eeprom.bin")
+# the SII and ESI files: lib/soes-esi (EaserCAT 7000) or lib/soes (4000)
+soes = next(d for d in (os.path.join(root, "lib", "soes-esi"), os.path.join(root, "lib", "soes"))
+            if os.path.exists(os.path.join(d, "eeprom.bin")))
+src = os.path.join(soes, "eeprom.bin")
 dst = os.path.join(root, "src", "sii_image.h")
 data = open(src, "rb").read()
 
@@ -121,9 +133,9 @@ def from_esi(cats, esi_path):
 
 
 cats = categories(data)
-esi_files = sorted(f for f in os.listdir(os.path.join(root, "lib", "soes")) if f.endswith(".xml"))
+esi_files = sorted(f for f in os.listdir(soes) if f.endswith(".xml"))
 if len(esi_files) == 1:
-    cats = from_esi(cats, os.path.join(root, "lib", "soes", esi_files[0]))
+    cats = from_esi(cats, os.path.join(soes, esi_files[0]))
 image = bytearray(data[:0x80])
 for kind, b in cats:
     if len(b) % 2:
@@ -132,7 +144,7 @@ for kind, b in cats:
 image += b"\xff\xff"
 image += b"\xff" * (-len(image) % 16)
 image = bytes(image)
-lines = ["// Generated from lib/soes/eeprom.bin by tools/gen_sii_image.py.",
+lines = ["// Generated from %s by tools/gen_sii_image.py." % os.path.relpath(src, root),
          "#pragma once", "#include <stdint.h>",
          "static const uint16_t SII_IMAGE_LEN = %d;" % len(image),
          "static const uint8_t SII_IMAGE[%d] = {" % len(image)]
@@ -140,6 +152,39 @@ for i in range(0, len(image), 16):
     lines.append("  " + ", ".join("0x%02x" % b for b in image[i:i + 16]) + ",")
 lines.append("};")
 text = "\n".join(lines) + "\n"
+
+def check_revision(image):
+    """The build's checks on the revision number (see the top of this file)."""
+    revision = int.from_bytes(image[0x18:0x1C], "little")
+    found = {"eeprom.bin": revision}
+    if len(esi_files) == 1:
+        import xml.etree.ElementTree as ET
+        dev = ET.parse(os.path.join(soes, esi_files[0])).getroot().find(
+            "./Descriptions/Devices/Device/Type")
+        found[esi_files[0]] = esi_number(dev.get("RevisionNo"))
+    olist = os.path.join(soes, "objectlist.c")
+    if os.path.exists(olist):
+        m = re.search(r"acName1018_03\s*,\s*(\w+)", open(olist).read())
+        if m:
+            found["objectlist.c 0x1018:03"] = int(m.group(1), 0)
+    if len(set(found.values())) > 1:
+        raise SystemExit("revision numbers differ: " +
+                         ", ".join("%s %#x" % kv for kv in found.items()))
+    lock = os.path.join(root, "sii_image.lock")
+    digest = hashlib.sha256(image).hexdigest()
+    old = open(lock).read().split() if os.path.exists(lock) else []
+    if len(old) == 4 and int(old[1], 0) == revision and old[3] != digest:
+        raise SystemExit("SII image changed but its revision (%#x) did not: cards would keep "
+                         "their old SII. Raise RevisionNo in esi.json and regenerate eeprom.bin, "
+                         "the ESI file and objectlist.c (or delete sii_image.lock if no card "
+                         "carries the old image)." % revision)
+    new = "revision %#x sha256 %s\n" % (revision, digest)
+    if not os.path.exists(lock) or open(lock).read() != new:
+        open(lock, "w").write(new)
+        print("sii_image.lock: revision %#x" % revision)
+
+
+check_revision(image)
 if not os.path.exists(dst) or open(dst).read() != text:
     open(dst, "w").write(text)
 print("sii_image.h: %d bytes" % len(image))
