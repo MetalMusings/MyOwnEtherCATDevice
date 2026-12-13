@@ -4201,6 +4201,10 @@
 		(uuid "fdb8621c-c1ac-4155-92e0-3fecff06196e")
 	)
 	(no_connect
+		(at 168.91 26.67)
+		(uuid "516daeb6-3b06-46e8-9850-11b79256c8ab")
+	)
+	(no_connect
 		(at 123.19 62.23)
 		(uuid "0c31caf5-c6f7-42ae-b511-7ed6c912c598")
 	)
@@ -4741,16 +4745,6 @@
 			(type default)
 		)
 		(uuid "3adf82d6-5ec6-412f-a19f-ca3138e43c51")
-	)
-	(wire
-		(pts
-			(xy 168.91 26.67) (xy 195.58 26.67)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "3d2f8fa8-15de-4e6a-8a38-acb324ae3c74")
 	)
 	(wire
 		(pts
@@ -6001,28 +5995,6 @@
 		(uuid "6b90c30c-8726-4ff1-9ced-b49f09f763fe")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 213.5631 69.85 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-				(hide yes)
-			)
-		)
-	)
-	(global_label "THCAD_CTR"
-		(shape input)
-		(at 195.58 26.67 0)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left)
-		)
-		(uuid "6bc6d830-8f04-4a3d-b0ca-f8392b69e375")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 208.9671 26.67 0)
 			(effects
 				(font
 					(size 1.27 1.27)
