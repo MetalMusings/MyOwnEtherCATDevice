@@ -96,7 +96,7 @@
           <pdoEntry idx="78FF" subIdx="00" bitLen="32" halPin="ax4-target-velocity" halType="s32"/>
         </pdo>
         <pdo idx="1604">
-          <!-- Spindle encoder: index latch enable and scale; analog output (V at the DAC pin, 0..3.3);
+          <!-- Spindle encoder: index latch enable and scale; analog output (spindle 0..10 V to a VFD on J4);
                digital outputs OUT1..OUT4 (0x2105, bit 0 = OUT1) -->
           <pdoEntry idx="2101" subIdx="01" bitLen="8" halPin="enc-index-latch-enable" halType="u32"/>
           <pdoEntry idx="2101" subIdx="02" bitLen="32" halPin="enc-scale" halType="float-ieee"/>

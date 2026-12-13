@@ -91,10 +91,48 @@ extern "C" void SystemClock_Config(void) {
 #include "FreqCounter.h"
 FreqCounter Freq;
 
-///// Analog out
-const uint32_t DAC1_pin = PA4;
-const float DAC_FULL_SCALE_V = 3.3f;
-const uint32_t DAC_RESOLUTION_BITS = 12;
+///// Analog out (0x2102): the spindle's 0..10 V for a VFD, a PWM on PB14 (TIM12_CH1)
+// PB14 -> R14 -> optocoupler U3 (H11L1, output low when lit) -> U5 (40106,
+// inverting) switching the VFD's own 10 V (J4.1) -> two RC poles, 10k/100nF
+// (159 Hz) -> OPA196 follower -> R29 -> J4.2. So J4.2 = duty x the VFD's 10 V,
+// PB14 high = 10 V; an idle PB14 (reset, input) leaves 0 V. At 5 kHz the ripple
+// is a few mV; the optocoupler's switching delays (about 1 us) offset it by a few
+// tenths of a percent. 0x2102 is in volts against a 10 V reference.
+const float SPINDLE_FULL_SCALE_V = 10.0f;
+const uint32_t SPINDLE_PWM_HZ = 5000;
+static uint32_t spindlePwmTop;  // timer counts in one PWM period
+
+static void spindlePwmBegin(void) {
+  RCC->APB1ENR |= RCC_APB1ENR_TIM12EN;
+  RCC->AHB1ENR |= RCC_AHB1ENR_GPIOBEN;
+  (void)RCC->APB1ENR;
+  uint32_t clk = HAL_RCC_GetPCLK1Freq();
+  if ((RCC->CFGR & RCC_CFGR_PPRE1) != RCC_CFGR_PPRE1_DIV1) clk *= 2;  // 80 MHz
+  spindlePwmTop = clk / SPINDLE_PWM_HZ;                                // 16000
+  TIM12->CR1 = TIM_CR1_ARPE;
+  TIM12->PSC = 0;
+  TIM12->ARR = spindlePwmTop - 1;
+  TIM12->CCR1 = 0;                                                  // 0 V
+  TIM12->CCMR1 = (6u << TIM_CCMR1_OC1M_Pos) | TIM_CCMR1_OC1PE;      // PWM mode 1
+  TIM12->CCER = TIM_CCER_CC1E;
+  TIM12->EGR = TIM_EGR_UG;
+  TIM12->CR1 |= TIM_CR1_CEN;
+  // PB14 to AF9 (TIM12) only now: the output is low already
+  GPIOB->OTYPER &= ~(1u << 14);
+  GPIOB->AFR[1] = (GPIOB->AFR[1] & ~(0xFu << 24)) | (9u << 24);
+  GPIOB->MODER = (GPIOB->MODER & ~(3u << 28)) | (2u << 28);
+}
+
+static void spindlePwmSetVolts(float v) {
+  if (!(v > 0.0f)) v = 0.0f;  // also catches NaN
+  if (v > SPINDLE_FULL_SCALE_V) v = SPINDLE_FULL_SCALE_V;
+  // CCR1 = top (> ARR) holds the output high: 10 V
+  TIM12->CCR1 = (uint32_t)(v / SPINDLE_FULL_SCALE_V * spindlePwmTop + 0.5f);
+}
+
+///// Step/dir buffer U13 (74ACT541): /OE on PD10, held high (off) by R71 until
+// the step timers have set the step and dir pins up
+const uint32_t STEP_EN_N_pin = PD10;
 
 ////// CiA402 axes (the step generators are StepTimers Steps)
 Cia402Axis Axes[N_AXES];
@@ -267,11 +305,7 @@ void cb_set_outputs(void) {
     outs |= (Obj.Axis[i].DigitalOutputs & Obj.Axis[i].DigitalOutputsMask) >> DIGITAL_IO_SHIFT;
   for (int i = 0; i < 4; i++) digitalWrite(OUTPUTS[i], (outs >> i) & 1 ? HIGH : LOW);
 
-  float v = Obj.AnalogOut;
-  if (!(v > 0.0f)) v = 0.0f;  // also catches NaN
-  if (v > DAC_FULL_SCALE_V) v = DAC_FULL_SCALE_V;
-  analogWrite(DAC1_pin,
-              (uint32_t)(v / DAC_FULL_SCALE_V * ((1u << DAC_RESOLUTION_BITS) - 1) + 0.5f));
+  spindlePwmSetVolts(Obj.AnalogOut);
 
   Encoder1.setLatch(Obj.EncoderOut.IndexLatchEnable);
   Encoder1.setScale(Obj.EncoderOut.Scale);
@@ -300,7 +334,7 @@ void cb_get_inputs(void) {
 // Called by SOES when outputs are stopped (leaving OP, also at start up)
 void safeOutputs(void) {
   for (int i = 0; i < 4; i++) digitalWrite(OUTPUTS[i], LOW);
-  analogWrite(DAC1_pin, 0);
+  spindlePwmSetVolts(0.0f);
   if (wasInOp) commLostPending = true;
   wasInOp = false;
 }
@@ -715,9 +749,7 @@ void setup(void) {
     digitalWrite(OUTPUTS[i], LOW);
   }
   for (int i = 0; i < 8; i++) pinMode(INPUTS[i], INPUT);
-  pinMode(DAC1_pin, OUTPUT);
-  analogWriteResolution(DAC_RESOLUTION_BITS);
-  analogWrite(DAC1_pin, 0);
+  spindlePwmBegin();
 
   encoder_config();  // Must be done before the step outputs are configured
   Freq.begin();
@@ -726,6 +758,9 @@ void setup(void) {
   nsPerCycle = 1e9f / (float)SystemCoreClock;
   vectorsToRam();
   Steps.begin(ramVectors);
+  // The step and dir pins are set up: let the buffer drive the connectors
+  pinMode(STEP_EN_N_pin, OUTPUT);
+  digitalWrite(STEP_EN_N_pin, LOW);
 
   // Position latch on every input change (after the step timers: the ISRs read them)
   for (int i = 0; i < 8; i++) {
