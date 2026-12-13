@@ -8718,7 +8718,7 @@
 			)
 		)
 		(property ki_fp_filters "DIP?14*")
-		(path "/2124b90a-0565-43f7-90b7-e8f2611f743d/c20814c1-5e06-49d8-b371-07c5cdf9de55")
+		(path "/2124b90a-0565-43f7-90b7-e8f2611f743d/e2ce6a75-38b5-4199-87e9-083a7a6140e1")
 		(sheetname "/Spindle/")
 		(sheetfile "Spindle.kicad_sch")
 		(units
@@ -23033,7 +23033,7 @@
 				)
 			)
 		)
-		(property "Value" "24V Field"
+		(property "Value" "IN_COM"
 			(at 1.75 4.2 90)
 			(layer "F.Fab")
 			(uuid "93eed7cf-932a-4411-b120-201b9333f5ec")
@@ -30791,7 +30791,7 @@
 			)
 		)
 		(property ki_fp_filters "SOIC*4.55x10.3mm*P1.27mm*")
-		(path "/0a376a6c-0f15-42f8-81f6-3a55619be267/bc430bd2-a007-422b-a9a2-ed94fa94a384")
+		(path "/0a376a6c-0f15-42f8-81f6-3a55619be267/edd8aa3d-c16d-4a57-99d1-fb49646042aa")
 		(sheetname "/Input-Output/")
 		(sheetfile "peripherals.kicad_sch")
 		(units
@@ -40166,7 +40166,7 @@
 			)
 		)
 		(property ki_fp_filters "SOIC*4.55x10.3mm*P1.27mm*")
-		(path "/0a376a6c-0f15-42f8-81f6-3a55619be267/a3900afd-e25e-45e3-b9a1-9daf6869aae2")
+		(path "/0a376a6c-0f15-42f8-81f6-3a55619be267/a14b1e3d-0593-44f6-9aca-e417a3aa4c2a")
 		(sheetname "/Input-Output/")
 		(sheetfile "peripherals.kicad_sch")
 		(units
