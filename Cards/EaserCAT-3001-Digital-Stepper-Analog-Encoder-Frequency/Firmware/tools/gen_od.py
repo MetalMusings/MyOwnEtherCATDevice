@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Object dictionary generator for the EaserCAT 3000 CiA402 firmware.
+Object dictionary generator for the EaserCAT 3001 CiA402 firmware.
 
 This script is the single source of truth for the object dictionary. It
 generates, from the tables below:
@@ -8,7 +8,7 @@ generates, from the tables below:
   lib/soes-esi/objectlist.c                       SOES object dictionary
   lib/soes-esi/utypes.h                           SOES object storage (struct _Objects)
   lib/soes-esi/ecat_options.h                     SOES sizes / sync manager setup
-  lib/soes-esi/MetalMusings_EaserCAT_3000_CiA402.xml   ESI file (ETG.2000)
+  lib/soes-esi/MetalMusings_EaserCAT_3001_CiA402.xml   ESI file (ETG.2000)
   lib/soes-esi/eeprom.bin                         SII EEPROM image (ETG.2010)
 
 Profile: CiA402 / ETG.6010, four axes (multi axis device, object range
@@ -27,11 +27,11 @@ from xml.sax.saxutils import escape
 # ---------------------------------------------------------------------------
 VENDOR_ID = 0xD0BED1D0
 VENDOR_NAME = "MetalMusings"
-PRODUCT_CODE = 0x3402          # New product code: CiA402 variant of the EaserCAT 3000
+PRODUCT_CODE = 0x3001          # The EaserCAT 3001, apart from the EaserCAT 3000 (0x3402)
 REVISION = 0x00000001
 SERIAL = 0x00000001
-DEVICE_NAME = "MetalMusings EaserCAT 3000 CiA402"
-ORDER_TEXT = "EaserCAT 3000 CiA402"
+DEVICE_NAME = "MetalMusings EaserCAT 3001 CiA402"
+ORDER_TEXT = "EaserCAT 3001 CiA402"
 GROUP_TYPE = "MachineControl"
 GROUP_NAME = "CNC control"
 HW_VERSION = "0.0.1"
@@ -974,7 +974,7 @@ def main():
         "objectlist.c": gen_objectlist(od),
         "utypes.h": gen_utypes(),
         "ecat_options.h": gen_ecat_options(),
-        "MetalMusings_EaserCAT_3000_CiA402.xml": gen_esi(od),
+        "MetalMusings_EaserCAT_3001_CiA402.xml": gen_esi(od),
     }
     for name, text in files.items():
         with open(os.path.join(outdir, name), "w", newline="\n") as f:

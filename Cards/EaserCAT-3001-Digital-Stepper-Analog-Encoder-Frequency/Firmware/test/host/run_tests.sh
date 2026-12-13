@@ -3,7 +3,7 @@
 # Usage: test/host/run_tests.sh   (from anywhere, needs gcc and g++)
 set -e
 FW="$(cd "$(dirname "$0")/../.." && pwd)"
-OUT="${TMPDIR:-/tmp}/easercat3000-host-tests"
+OUT="${TMPDIR:-/tmp}/easercat3001-host-tests"
 mkdir -p "$OUT"
 INC="-I$FW/include -I$FW/lib/soes -I$FW/lib/soes-esi -I$FW/lib/soes/include/sys/gcc"
 for f in esc.c esc_coe.c ecat_slv.c; do

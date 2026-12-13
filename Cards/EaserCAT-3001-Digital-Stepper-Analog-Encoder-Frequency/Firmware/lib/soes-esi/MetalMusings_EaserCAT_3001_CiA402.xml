@@ -14,8 +14,8 @@
     </Groups>
     <Devices>
       <Device Physics="YY">
-        <Type ProductCode="#x00003402" RevisionNo="#x00000001">EaserCAT 3000 CiA402</Type>
-        <Name LcId="1033">MetalMusings EaserCAT 3000 CiA402</Name>
+        <Type ProductCode="#x00003001" RevisionNo="#x00000001">EaserCAT 3001 CiA402</Type>
+        <Name LcId="1033">MetalMusings EaserCAT 3001 CiA402</Name>
         <GroupType>MachineControl</GroupType>
         <Profile>
           <ChannelCount>4</ChannelCount>
@@ -2172,7 +2172,7 @@
                 <Name>Device Name</Name>
                 <Type>STRING(33)</Type>
                 <BitSize>264</BitSize>
-                <Info><DefaultString>MetalMusings EaserCAT 3000 CiA402</DefaultString></Info>
+                <Info><DefaultString>MetalMusings EaserCAT 3001 CiA402</DefaultString></Info>
                 <Flags><Access>ro</Access></Flags>
               </Object>
               <Object>
@@ -2207,7 +2207,7 @@
                   </SubItem>
                   <SubItem>
                     <Name>Product Code</Name>
-                    <Info><DefaultData>02340000</DefaultData></Info>
+                    <Info><DefaultData>01300000</DefaultData></Info>
                   </SubItem>
                   <SubItem>
                     <Name>Revision Number</Name>

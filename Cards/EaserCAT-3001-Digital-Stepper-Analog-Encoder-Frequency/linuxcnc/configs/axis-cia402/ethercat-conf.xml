@@ -1,10 +1,10 @@
 <!--
-  EaserCAT 3000 CiA402 (product code 0x3402) with LinuxCNC's linuxcnc-ethercat
+  EaserCAT 3001 CiA402 (product code 0x3001) with LinuxCNC's linuxcnc-ethercat
   (lcec) and the IgH kernel master. Read by `loadusr -W lcec_conf ethercat-conf.xml`.
 
   - The board is a four-axis CiA402 stepper drive (ETG.6010): axis n has its
     objects at 0x6000 + 0x800 * (n - 1). The state machine (controlword,
-    statusword) runs in HAL, in the cia402 component (e3000.hal).
+    statusword) runs in HAL, in the cia402 component (e3001.hal).
   - The PDOs below are the firmware's default mapping (Firmware/CiA402.md).
     configPdos="true" writes them anyway; the firmware takes another mapping
     in PREOP if you change it here.
@@ -27,7 +27,7 @@
 -->
 <masters>
   <master idx="0" appTimePeriod="1000000" refClockSyncCycles="-1000">
-    <slave idx="4" type="generic" vid="0xd0bed1d0" pid="0x00003402" name="E3000" configPdos="true">
+    <slave idx="4" type="generic" vid="0xd0bed1d0" pid="0x00003001" name="E3001" configPdos="true">
       <dcConf assignActivate="300" sync0Cycle="*1" sync0Shift="0"/>
 
       <!-- Step timing of axis 1..4 (0x2010..0x2013, sub 1..4: step length,

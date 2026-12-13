@@ -1,4 +1,4 @@
-# EaserCAT 3000 CiA402 with linuxcnc-ethercat (lcec) and the IgH kernel master.
+# EaserCAT 3001 CiA402 with linuxcnc-ethercat (lcec) and the IgH kernel master.
 #
 # lcec exchanges the board's process data (ethercat-conf.xml); the cia402
 # component (hal-cia402) runs each axis' CiA402 state machine and turns
@@ -36,7 +36,7 @@ addf cia402.z.write-all     servo-thread
 addf lcec.write-all         servo-thread
 
 # No external E-stop in this example: wire one to iocontrol.0.emc-enable-in
-# (for example a board input: net estop-ok lcec.0.E3000.in-1 => iocontrol.0.emc-enable-in).
+# (for example a board input: net estop-ok lcec.0.E3001.in-1 => iocontrol.0.emc-enable-in).
 net estop-loop iocontrol.0.user-enable-out => iocontrol.0.emc-enable-in
 
 #########################################################################
@@ -53,14 +53,14 @@ net x-home       => x-fb-mux.sel
 net x-enable     joint.0.amp-enable-out    => cia402.x.enable
 net x-fault      cia402.x.drv-fault        => joint.0.amp-fault-in
 
-net x-statusword    lcec.0.E3000.ax1-statusword       => cia402.x.statusword
-net x-opmode-disp   lcec.0.E3000.ax1-opmode-display   => cia402.x.opmode-display
-net x-act-pos       lcec.0.E3000.ax1-actual-position  => cia402.x.drv-actual-position
-net x-act-vel       lcec.0.E3000.ax1-actual-velocity  => cia402.x.drv-actual-velocity
-net x-controlword   cia402.x.controlword              => lcec.0.E3000.ax1-controlword
-net x-opmode        cia402.x.opmode                   => lcec.0.E3000.ax1-opmode
-net x-target-pos    cia402.x.drv-target-position      => lcec.0.E3000.ax1-target-position
-net x-target-vel    cia402.x.drv-target-velocity      => lcec.0.E3000.ax1-target-velocity
+net x-statusword    lcec.0.E3001.ax1-statusword       => cia402.x.statusword
+net x-opmode-disp   lcec.0.E3001.ax1-opmode-display   => cia402.x.opmode-display
+net x-act-pos       lcec.0.E3001.ax1-actual-position  => cia402.x.drv-actual-position
+net x-act-vel       lcec.0.E3001.ax1-actual-velocity  => cia402.x.drv-actual-velocity
+net x-controlword   cia402.x.controlword              => lcec.0.E3001.ax1-controlword
+net x-opmode        cia402.x.opmode                   => lcec.0.E3001.ax1-opmode
+net x-target-pos    cia402.x.drv-target-position      => lcec.0.E3001.ax1-target-position
+net x-target-vel    cia402.x.drv-target-velocity      => lcec.0.E3001.ax1-target-velocity
 
 #########################################################################
 # Joint 1 (Y) = board axis 2
@@ -76,14 +76,14 @@ net y-home       => y-fb-mux.sel
 net y-enable     joint.1.amp-enable-out    => cia402.y.enable
 net y-fault      cia402.y.drv-fault        => joint.1.amp-fault-in
 
-net y-statusword    lcec.0.E3000.ax2-statusword       => cia402.y.statusword
-net y-opmode-disp   lcec.0.E3000.ax2-opmode-display   => cia402.y.opmode-display
-net y-act-pos       lcec.0.E3000.ax2-actual-position  => cia402.y.drv-actual-position
-net y-act-vel       lcec.0.E3000.ax2-actual-velocity  => cia402.y.drv-actual-velocity
-net y-controlword   cia402.y.controlword              => lcec.0.E3000.ax2-controlword
-net y-opmode        cia402.y.opmode                   => lcec.0.E3000.ax2-opmode
-net y-target-pos    cia402.y.drv-target-position      => lcec.0.E3000.ax2-target-position
-net y-target-vel    cia402.y.drv-target-velocity      => lcec.0.E3000.ax2-target-velocity
+net y-statusword    lcec.0.E3001.ax2-statusword       => cia402.y.statusword
+net y-opmode-disp   lcec.0.E3001.ax2-opmode-display   => cia402.y.opmode-display
+net y-act-pos       lcec.0.E3001.ax2-actual-position  => cia402.y.drv-actual-position
+net y-act-vel       lcec.0.E3001.ax2-actual-velocity  => cia402.y.drv-actual-velocity
+net y-controlword   cia402.y.controlword              => lcec.0.E3001.ax2-controlword
+net y-opmode        cia402.y.opmode                   => lcec.0.E3001.ax2-opmode
+net y-target-pos    cia402.y.drv-target-position      => lcec.0.E3001.ax2-target-position
+net y-target-vel    cia402.y.drv-target-velocity      => lcec.0.E3001.ax2-target-velocity
 
 #########################################################################
 # Joint 2 (Z) = board axis 3
@@ -99,14 +99,14 @@ net z-home       => z-fb-mux.sel
 net z-enable     joint.2.amp-enable-out    => cia402.z.enable
 net z-fault      cia402.z.drv-fault        => joint.2.amp-fault-in
 
-net z-statusword    lcec.0.E3000.ax3-statusword       => cia402.z.statusword
-net z-opmode-disp   lcec.0.E3000.ax3-opmode-display   => cia402.z.opmode-display
-net z-act-pos       lcec.0.E3000.ax3-actual-position  => cia402.z.drv-actual-position
-net z-act-vel       lcec.0.E3000.ax3-actual-velocity  => cia402.z.drv-actual-velocity
-net z-controlword   cia402.z.controlword              => lcec.0.E3000.ax3-controlword
-net z-opmode        cia402.z.opmode                   => lcec.0.E3000.ax3-opmode
-net z-target-pos    cia402.z.drv-target-position      => lcec.0.E3000.ax3-target-position
-net z-target-vel    cia402.z.drv-target-velocity      => lcec.0.E3000.ax3-target-velocity
+net z-statusword    lcec.0.E3001.ax3-statusword       => cia402.z.statusword
+net z-opmode-disp   lcec.0.E3001.ax3-opmode-display   => cia402.z.opmode-display
+net z-act-pos       lcec.0.E3001.ax3-actual-position  => cia402.z.drv-actual-position
+net z-act-vel       lcec.0.E3001.ax3-actual-velocity  => cia402.z.drv-actual-velocity
+net z-controlword   cia402.z.controlword              => lcec.0.E3001.ax3-controlword
+net z-opmode        cia402.z.opmode                   => lcec.0.E3001.ax3-opmode
+net z-target-pos    cia402.z.drv-target-position      => lcec.0.E3001.ax3-target-position
+net z-target-vel    cia402.z.drv-target-velocity      => lcec.0.E3001.ax3-target-velocity
 
 #########################################################################
 # Board axis 4: not used. Its controlword stays 0 (no pins connected).
@@ -115,7 +115,7 @@ net z-target-vel    cia402.z.drv-target-velocity      => lcec.0.E3000.ax3-target
 #########################################################################
 # I/O, examples
 #########################################################################
-# net coolant-flood  iocontrol.0.coolant-flood => lcec.0.E3000.out-1
+# net coolant-flood  iocontrol.0.coolant-flood => lcec.0.E3001.out-1
 #
 # Spindle speed as 0..10 V to a VFD on J4 (isolated; J4.1 is the VFD's 10 V,
 # J4.2 its analog input). analog-out-v is in volts against those 10 V.
@@ -123,4 +123,4 @@ net z-target-vel    cia402.z.drv-target-velocity      => lcec.0.E3000.ax3-target
 # addf spindle-volts servo-thread
 # setp spindle-volts.gain 0.000833      # 10 V at 12000 rpm
 # net spindle-rpm    spindle.0.speed-out-abs => spindle-volts.in
-# net spindle-volts  spindle-volts.out       => lcec.0.E3000.analog-out-v
+# net spindle-volts  spindle-volts.out       => lcec.0.E3001.analog-out-v

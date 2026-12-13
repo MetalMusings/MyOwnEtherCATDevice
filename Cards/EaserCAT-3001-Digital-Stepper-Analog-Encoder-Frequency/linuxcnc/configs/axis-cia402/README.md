@@ -1,7 +1,7 @@
-# EaserCAT 3000 CiA402 in LinuxCNC (lcec, IgH kernel master)
+# EaserCAT 3001 CiA402 in LinuxCNC (lcec, IgH kernel master)
 
 A three-axis milling machine (X, Y, Z) with the AXIS GUI, in mm, on the
-EaserCAT 3000 with its CiA402 firmware (product code `0x3402`,
+EaserCAT 3001 with its CiA402 firmware (product code `0x3001`,
 [Firmware/CiA402.md](../../../Firmware/CiA402.md)), for LinuxCNC with
 [linuxcnc-ethercat](https://github.com/linuxcnc-ethercat/linuxcnc-ethercat)
 (lcec) and the IgH EtherCAT kernel master.
@@ -9,7 +9,7 @@ EaserCAT 3000 with its CiA402 firmware (product code `0x3402`,
 | File | |
 |---|---|
 | `axis.ini` | The machine. `[JOINT_n]SCALE` is steps per mm. |
-| `e3000.hal` | lcec, and a `cia402` component per axis that runs its CiA402 state machine (csp) and scales mm to steps. |
+| `e3001.hal` | lcec, and a `cia402` component per axis that runs its CiA402 state machine (csp) and scales mm to steps. |
 | `ethercat-conf.xml` | The board's process data for lcec: the firmware's default PDO mapping, DC SYNC0 every servo cycle. |
 | `tool.tbl` | A tool table. |
 
@@ -47,21 +47,21 @@ LinuxCNC writes `linuxcnc.var` and `position.txt` here while it runs
    steps/s², so a late or repeated frame from the master does not jerk the
    axis. `ethercat-conf.xml` sets it for X, Y and Z from `axis.ini`: change it
    with `MAX_ACCELERATION` or `SCALE`.
-6. E-stop: `e3000.hal` loops the GUI's enable back; wire a real E-stop to
+6. E-stop: `e3001.hal` loops the GUI's enable back; wire a real E-stop to
    `iocontrol.0.emc-enable-in`, for example through a board input.
 
 Then `linuxcnc axis.ini`.
 
 ## Pins
 
-lcec makes `lcec.0.E3000.*`: per board axis `axN-controlword`, `axN-opmode`,
+lcec makes `lcec.0.E3001.*`: per board axis `axN-controlword`, `axN-opmode`,
 `axN-target-position`, `axN-target-velocity`, `axN-statusword`,
 `axN-opmode-display`, `axN-actual-position`, `axN-actual-velocity`,
 `axN-following-error`; the board's `in-1`..`in-8` and `out-1`..`out-4`
 (numbered as the terminals); the spindle encoder (`enc-*`); the THCAD
 frequency `thcad-frequency` in Hz; and the analog output `analog-out-v`
 (the spindle's 0..10 V to a VFD on J4, in volts against the VFD's own
-10 V on J4.1). Examples for the I/O are at the end of `e3000.hal`.
+10 V on J4.1). Examples for the I/O are at the end of `e3001.hal`.
 
 ## Notes
 
