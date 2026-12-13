@@ -754,6 +754,15 @@ void loop(void) {
   uint32_t now = micros();
   bool dcActive = ESCvar.dcsync && sync0CycleNs != 0;
   int32_t sinceSync0 = (int32_t)(now - lastSync0);  // since the last SYNC0, or since enabling
+  // Keep the age short of wrapping: after 2^31 us (36 min) without SYNC0 it would
+  // read as negative, dcRunning would turn true and the loop would stop polling.
+  if (dcActive && sinceSync0 > SYNC0_START_TIMEOUT_US) {
+    noInterrupts();
+    if (lastSync0Micros == lastSync0)  // no SYNC0 came in meanwhile
+      lastSync0Micros = now - SYNC0_START_TIMEOUT_US;
+    interrupts();
+    sinceSync0 = SYNC0_START_TIMEOUT_US;
+  }
   bool dcRunning = dcActive && seen &&
                    sinceSync0 < (int32_t)(3 * (sync0CycleNs / 1000) + 2000);
   if (dcRunning) return;  // Wait for SYNC0, don't disturb it with SPI traffic
