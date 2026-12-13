@@ -4214,10 +4214,6 @@
 		(uuid "fdb8621c-c1ac-4155-92e0-3fecff06196e")
 	)
 	(no_connect
-		(at 168.91 90.17)
-		(uuid "047092ab-306c-4acb-b5eb-4adbbdf7c2b7")
-	)
-	(no_connect
 		(at 123.19 80.01)
 		(uuid "08e5b5d1-1d64-4e7d-b9be-b57f4c221a85")
 	)
@@ -4422,10 +4418,6 @@
 		(uuid "cbef9dd4-07e0-4e39-a667-ac807d2b156b")
 	)
 	(no_connect
-		(at 168.91 92.71)
-		(uuid "d0f24172-9a05-46dc-978e-f6cf738d97d9")
-	)
-	(no_connect
 		(at 123.19 57.15)
 		(uuid "d88ae508-d4d1-4fe7-ac23-ff4fca068569")
 	)
@@ -4436,10 +4428,6 @@
 	(no_connect
 		(at 168.91 143.51)
 		(uuid "ee702bf1-9444-4be7-82b8-b8a51369ca48")
-	)
-	(no_connect
-		(at 168.91 69.85)
-		(uuid "eee09612-4f90-4952-b80c-24780061bc4a")
 	)
 	(no_connect
 		(at 123.19 77.47)
@@ -4494,6 +4482,16 @@
 			(type default)
 		)
 		(uuid "060f0583-3f1e-4eb7-a7fa-db5d47320d72")
+	)
+	(wire
+		(pts
+			(xy 195.58 69.85) (xy 168.91 69.85)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "06500ba2-d1e1-44af-afc5-52b08c04fc15")
 	)
 	(wire
 		(pts
@@ -4907,6 +4905,16 @@
 	)
 	(wire
 		(pts
+			(xy 195.58 90.17) (xy 168.91 90.17)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "5123d731-49b4-4034-b6f4-970d2bccc3ab")
+	)
+	(wire
+		(pts
 			(xy 64.77 62.23) (xy 80.01 62.23)
 		)
 		(stroke
@@ -5204,6 +5212,16 @@
 			(type default)
 		)
 		(uuid "85fe5c5b-b3e3-4fa5-b456-a72f79b1660d")
+	)
+	(wire
+		(pts
+			(xy 195.58 92.71) (xy 168.91 92.71)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "86e06d58-fec9-49b7-9932-fac6806a7564")
 	)
 	(wire
 		(pts
@@ -6020,6 +6038,28 @@
 			)
 		)
 	)
+	(global_label "STM32_SCL"
+		(shape input)
+		(at 195.58 90.17 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "5975c63a-525f-4826-89dd-5b25ac54dd8e")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 209.0879 90.17 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+				(hide yes)
+			)
+		)
+	)
 	(global_label "THCAD_CTR"
 		(shape input)
 		(at 195.58 26.67 0)
@@ -6108,6 +6148,28 @@
 			)
 		)
 	)
+	(global_label "STM32_SDA"
+		(shape input)
+		(at 195.58 92.71 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "8d1eca24-1008-481d-8779-5178f875f10e")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 209.1484 92.71 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+				(hide yes)
+			)
+		)
+	)
 	(global_label "NRST"
 		(shape input)
 		(at 123.19 26.67 180)
@@ -6143,6 +6205,28 @@
 		(uuid "98382a88-8f75-4773-80e6-0fec253c0090")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 253.1147 52.07 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+				(hide yes)
+			)
+		)
+	)
+	(global_label "LAN9252_RESET"
+		(shape input)
+		(at 195.58 69.85 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "9cc4d949-5324-4de3-8826-f374cd6592e5")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 213.5631 69.85 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7937,7 +8021,7 @@
 				)
 			)
 		)
-		(property "Value" "10uF"
+		(property "Value" "22uF"
 			(at 81.28 179.07 0)
 			(effects
 				(font
@@ -10681,7 +10765,7 @@
 		(dnp no)
 		(uuid "d941f278-6dde-4650-a71e-accfb29ce040")
 		(property "Reference" "J3"
-			(at 186.69 68.58 0)
+			(at 189.738 63.5 0)
 			(effects
 				(font
 					(size 1.27 1.27)

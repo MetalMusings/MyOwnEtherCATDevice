@@ -2478,6 +2478,12 @@
 		(uuid "996d558b-c70f-4d29-9dda-9fea9fc9d517")
 	)
 	(junction
+		(at 92.71 59.69)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "9d6860fc-ac43-4448-ae7b-c513cd712e72")
+	)
+	(junction
 		(at 207.01 35.56)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -2604,6 +2610,16 @@
 	(no_connect
 		(at 199.39 130.81)
 		(uuid "faacae21-938b-491a-b71f-1c35640ab185")
+	)
+	(wire
+		(pts
+			(xy 73.66 59.69) (xy 92.71 59.69)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "01e19dc6-3c27-4366-abc1-6f3d61e7d617")
 	)
 	(wire
 		(pts
@@ -2907,16 +2923,6 @@
 	)
 	(wire
 		(pts
-			(xy 73.66 59.69) (xy 99.06 59.69)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "5abfc41a-281d-4279-8ea4-68027869326d")
-	)
-	(wire
-		(pts
 			(xy 199.39 30.48) (xy 203.2 30.48)
 		)
 		(stroke
@@ -3167,6 +3173,16 @@
 	)
 	(wire
 		(pts
+			(xy 92.71 52.07) (xy 92.71 59.69)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "88bd9e15-7002-43d7-a7db-e479fcea8c20")
+	)
+	(wire
+		(pts
 			(xy 199.39 82.55) (xy 228.6 82.55)
 		)
 		(stroke
@@ -3297,6 +3313,16 @@
 	)
 	(wire
 		(pts
+			(xy 92.71 59.69) (xy 99.06 59.69)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "bc6892e4-680d-4726-850b-af27f4c93410")
+	)
+	(wire
+		(pts
 			(xy 232.41 34.29) (xy 232.41 36.83)
 		)
 		(stroke
@@ -3377,6 +3403,16 @@
 	)
 	(wire
 		(pts
+			(xy 88.9 52.07) (xy 92.71 52.07)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "df3dd03f-3e4f-4f00-8cb2-2be826561d1d")
+	)
+	(wire
+		(pts
 			(xy 199.39 77.47) (xy 228.6 77.47)
 		)
 		(stroke
@@ -3434,6 +3470,16 @@
 			(type default)
 		)
 		(uuid "e55661b2-00ff-49f2-bb05-bf9b87fc560d")
+	)
+	(wire
+		(pts
+			(xy 77.47 52.07) (xy 81.28 52.07)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "e6ef92e3-9fad-43e3-881c-7ce30169d197")
 	)
 	(wire
 		(pts
@@ -3603,6 +3649,28 @@
 					(size 1.27 1.27)
 				)
 				(justify left)
+				(hide yes)
+			)
+		)
+	)
+	(global_label "LAN9252_RESET"
+		(shape input)
+		(at 77.47 52.07 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "59ee63ff-82b4-4f73-8269-c2e8a0c2f63d")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 59.4869 52.07 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
 				(hide yes)
 			)
 		)
@@ -4912,6 +4980,73 @@
 			(project "THCAD-reader"
 				(path "/5597aedc-b607-407f-bbfd-31b3b298ecb1/a120273a-c1ae-42b3-935d-01f789f654a3"
 					(reference "D1")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 85.09 52.07 90)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "8c13c5d9-9e1e-4872-93ab-7c16a16b4a0a")
+		(property "Reference" "R40"
+			(at 85.09 52.07 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "100"
+			(at 89.916 51.054 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0805_2012Metric"
+			(at 85.09 53.848 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 85.09 52.07 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Resistor"
+			(at 85.09 52.07 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "69694825-231b-4247-9fec-7aa1c43ca879")
+		)
+		(pin "2"
+			(uuid "40b3207e-76ef-4c8e-b318-b3885ff04f04")
+		)
+		(instances
+			(project "THCAD-reader"
+				(path "/5597aedc-b607-407f-bbfd-31b3b298ecb1/a120273a-c1ae-42b3-935d-01f789f654a3"
+					(reference "R40")
 					(unit 1)
 				)
 			)

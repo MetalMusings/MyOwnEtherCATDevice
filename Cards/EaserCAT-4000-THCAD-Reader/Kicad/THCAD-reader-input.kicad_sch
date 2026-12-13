@@ -1284,6 +1284,12 @@
 		)
 	)
 	(junction
+		(at 166.37 60.96)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "0fd3dc85-f652-4c83-9c04-1ca34a4e3e0c")
+	)
+	(junction
 		(at 205.74 57.15)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -1318,10 +1324,6 @@
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "bb0e1f81-7b3d-40b4-8b5f-25962be32dd2")
-	)
-	(no_connect
-		(at 170.18 60.96)
-		(uuid "b55a0831-1f80-4e60-afe5-fbeb09b31fb3")
 	)
 	(wire
 		(pts
@@ -1362,6 +1364,16 @@
 			(type default)
 		)
 		(uuid "1766a9df-42c2-4472-a2ce-456756595d25")
+	)
+	(wire
+		(pts
+			(xy 193.04 52.07) (xy 193.04 53.34)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "1c8acf6a-7fd1-4a19-a4d9-c6ad0d08972e")
 	)
 	(wire
 		(pts
@@ -1445,6 +1457,16 @@
 	)
 	(wire
 		(pts
+			(xy 193.04 60.96) (xy 193.04 62.23)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "77f461a0-b8b9-4c9f-9ca8-cdcf0eaffdcc")
+	)
+	(wire
+		(pts
 			(xy 193.04 60.96) (xy 200.66 60.96)
 		)
 		(stroke
@@ -1495,6 +1517,16 @@
 	)
 	(wire
 		(pts
+			(xy 166.37 60.96) (xy 166.37 72.39)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "ab4891ed-2867-4d24-a083-7ec5793b66e6")
+	)
+	(wire
+		(pts
 			(xy 212.09 59.69) (xy 214.63 59.69)
 		)
 		(stroke
@@ -1525,6 +1557,16 @@
 	)
 	(wire
 		(pts
+			(xy 166.37 60.96) (xy 170.18 60.96)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "ca05abf8-84c2-427d-a52c-c683156363af")
+	)
+	(wire
+		(pts
 			(xy 212.09 52.07) (xy 214.63 52.07)
 		)
 		(stroke
@@ -1532,6 +1574,16 @@
 			(type default)
 		)
 		(uuid "cd86e9fe-9b47-4ca6-a7f9-8fe649532a8a")
+	)
+	(wire
+		(pts
+			(xy 193.04 72.39) (xy 193.04 69.85)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "cd8a3539-dec0-4682-b6b5-a9f9893396a4")
 	)
 	(wire
 		(pts
@@ -1555,7 +1607,7 @@
 	)
 	(wire
 		(pts
-			(xy 166.37 58.42) (xy 166.37 72.39)
+			(xy 166.37 58.42) (xy 166.37 60.96)
 		)
 		(stroke
 			(width 0)
@@ -1618,7 +1670,7 @@
 		)
 		(uuid "784e0c74-ca6b-4899-bed5-70e5e3351590")
 	)
-	(global_label "B"
+	(global_label "A"
 		(shape input)
 		(at 205.74 59.69 0)
 		(fields_autoplaced yes)
@@ -1630,7 +1682,7 @@
 		)
 		(uuid "39ca1b48-ed35-4969-a75a-e1e00f1f6463")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 209.9952 59.69 0)
+			(at 209.8138 59.69 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -1662,7 +1714,7 @@
 			)
 		)
 	)
-	(global_label "A"
+	(global_label "B"
 		(shape input)
 		(at 205.74 52.07 0)
 		(fields_autoplaced yes)
@@ -1674,7 +1726,7 @@
 		)
 		(uuid "f094f633-2bad-4e7a-a689-6f0c0fd95481")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 209.8138 52.07 0)
+			(at 209.9952 52.07 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2163,10 +2215,9 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(fields_autoplaced yes)
 		(uuid "957d3324-db10-4ed7-b8e7-167e9e975ba7")
 		(property "Reference" "U1"
-			(at 182.5341 41.5757 0)
+			(at 175.768 40.132 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2175,7 +2226,7 @@
 			)
 		)
 		(property "Value" "MAX3485CSA/ESA"
-			(at 182.5341 43.9999 0)
+			(at 161.798 43.434 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2244,6 +2295,72 @@
 		)
 	)
 	(symbol
+		(lib_id "power:+3.3V")
+		(at 193.04 72.39 180)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "96d547a1-7d83-4b25-a956-41937c69636b")
+		(property "Reference" "#PWR067"
+			(at 193.04 68.58 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Value" "+3.3V"
+			(at 193.04 76.5231 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 193.04 72.39 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 193.04 72.39 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" ""
+			(at 193.04 72.39 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "8a981fc7-c17e-44de-834b-6647333c41cc")
+		)
+		(instances
+			(project "THCAD-reader"
+				(path "/5597aedc-b607-407f-bbfd-31b3b298ecb1/0a376a6c-0f15-42f8-81f6-3a55619be267"
+					(reference "#PWR067")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "power:GND")
 		(at 180.34 74.93 0)
 		(unit 1)
@@ -2304,6 +2421,140 @@
 			(project "THCAD-reader"
 				(path "/5597aedc-b607-407f-bbfd-31b3b298ecb1/0a376a6c-0f15-42f8-81f6-3a55619be267"
 					(reference "#PWR064")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 193.04 48.26 180)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "a7849783-fa9f-4d3c-adb6-14871f448446")
+		(property "Reference" "R42"
+			(at 193.04 48.26 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "470"
+			(at 195.58 48.26 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0805_2012Metric"
+			(at 194.818 48.26 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 193.04 48.26 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Resistor"
+			(at 193.04 48.26 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "4c810225-fb1b-4c14-8f30-e79977182971")
+		)
+		(pin "2"
+			(uuid "a6e2de0e-690d-401e-a9d0-8a966eb10cc9")
+		)
+		(instances
+			(project "THCAD-reader"
+				(path "/5597aedc-b607-407f-bbfd-31b3b298ecb1/0a376a6c-0f15-42f8-81f6-3a55619be267"
+					(reference "R42")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 193.04 66.04 180)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "aa82b099-5aa7-4199-8ff6-5c96c59e6f41")
+		(property "Reference" "R41"
+			(at 193.04 66.04 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "470"
+			(at 195.58 66.04 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0805_2012Metric"
+			(at 194.818 66.04 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 193.04 66.04 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Resistor"
+			(at 193.04 66.04 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "9aa70aa1-819e-44b3-b827-f305545457ee")
+		)
+		(pin "2"
+			(uuid "7bd5d9a3-17c6-40d8-9fce-aced439dda0f")
+		)
+		(instances
+			(project "THCAD-reader"
+				(path "/5597aedc-b607-407f-bbfd-31b3b298ecb1/0a376a6c-0f15-42f8-81f6-3a55619be267"
+					(reference "R41")
 					(unit 1)
 				)
 			)
@@ -2434,6 +2685,72 @@
 			(project "THCAD-reader"
 				(path "/5597aedc-b607-407f-bbfd-31b3b298ecb1/0a376a6c-0f15-42f8-81f6-3a55619be267"
 					(reference "#PWR062")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 193.04 44.45 180)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "d93b3183-52a0-4cd6-b4b1-fb07ae06e6d4")
+		(property "Reference" "#PWR068"
+			(at 193.04 38.1 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Value" "GND"
+			(at 193.04 40.3169 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 193.04 44.45 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 193.04 44.45 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" ""
+			(at 193.04 44.45 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "222aab51-df10-426e-b4ef-7b3ad4182fe9")
+		)
+		(instances
+			(project "THCAD-reader"
+				(path "/5597aedc-b607-407f-bbfd-31b3b298ecb1/0a376a6c-0f15-42f8-81f6-3a55619be267"
+					(reference "#PWR068")
 					(unit 1)
 				)
 			)
