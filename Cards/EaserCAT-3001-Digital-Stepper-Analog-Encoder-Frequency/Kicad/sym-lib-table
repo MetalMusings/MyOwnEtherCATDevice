@@ -1,0 +1,4 @@
+(sym_lib_table
+	(version 7)
+	(lib (name "HakansLibrary") (type "KiCad") (uri "${KIPRJMOD}/../../../Utils/Kicad-utils/Symbols/HakansLibrary.kicad_sym") (options "") (descr "Hakan's own symbols"))
+)
