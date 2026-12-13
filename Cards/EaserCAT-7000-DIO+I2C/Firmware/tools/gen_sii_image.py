@@ -144,7 +144,7 @@ for kind, b in cats:
 image += b"\xff\xff"
 image += b"\xff" * (-len(image) % 16)
 image = bytes(image)
-lines = ["// Generated from %s by tools/gen_sii_image.py." % os.path.relpath(src, root),
+lines = ["// Generated from %s by tools/gen_sii_image.py." % os.path.relpath(src, root).replace(os.sep, "/"),
          "#pragma once", "#include <stdint.h>",
          "static const uint16_t SII_IMAGE_LEN = %d;" % len(image),
          "static const uint8_t SII_IMAGE[%d] = {" % len(image)]

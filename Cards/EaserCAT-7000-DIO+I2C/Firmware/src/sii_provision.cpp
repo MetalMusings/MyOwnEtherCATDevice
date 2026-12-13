@@ -1,6 +1,8 @@
 // SII provisioning from the STM32: see sii_provision.h.
-// Wiring (EaserCAT 4000 THCAD reader test, wires): PB8 -> EEPROM SCL,
-// PB9 -> EEPROM SDA, PB0 -> LAN9252 ~RST. The EEPROM pins of the LAN9252
+// Wiring (EaserCAT 7000, on the board): PB8 (U6.95) -> STM32_SCL and PB9
+// (U6.96) -> STM32_SDA of the AT24CS32 U2 (pull-ups R5/R4, 22 ohm R8/R7 to
+// the LAN9252), PB0 (U6.35) -> LAN9252 ~RST through R22 (100 ohm). The
+// EEPROM pins of the LAN9252
 // are open-drain (datasheet DS00001909C, table 3-11), so the bus is shared
 // safely; holding ~RST keeps the LAN9252 (and a master) off it meanwhile.
 #include <Arduino.h>

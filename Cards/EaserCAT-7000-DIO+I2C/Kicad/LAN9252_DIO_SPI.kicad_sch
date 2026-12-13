@@ -3515,6 +3515,16 @@
 	)
 	(wire
 		(pts
+			(xy 44.45 46.99) (xy 41.91 46.99)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "410aa03d-d42f-4743-8175-2176f20a334d")
+	)
+	(wire
+		(pts
 			(xy 52.07 88.9) (xy 59.69 88.9)
 		)
 		(stroke
@@ -3682,16 +3692,6 @@
 			(type default)
 		)
 		(uuid "5a77670a-b6bc-4bdd-bbe7-03d56787e6ed")
-	)
-	(wire
-		(pts
-			(xy 44.45 58.42) (xy 69.85 58.42)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "5abfc41a-281d-4279-8ea4-68027869326d")
 	)
 	(wire
 		(pts
@@ -4045,6 +4045,16 @@
 	)
 	(wire
 		(pts
+			(xy 44.45 57.15) (xy 44.45 58.42)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "90fce967-0fc2-4be0-b511-3af6dbeeff42")
+	)
+	(wire
+		(pts
 			(xy 170.18 81.28) (xy 191.77 81.28)
 		)
 		(stroke
@@ -4102,6 +4112,16 @@
 			(type default)
 		)
 		(uuid "9c6feda0-295d-4f73-b618-e1454dd9a03c")
+	)
+	(wire
+		(pts
+			(xy 44.45 58.42) (xy 69.85 58.42)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "9cfa75ee-ae6e-417e-8ab2-2677679ea20d")
 	)
 	(wire
 		(pts
@@ -4212,6 +4232,16 @@
 			(type default)
 		)
 		(uuid "b960e25d-4e14-454d-9245-7ac952e7720d")
+	)
+	(wire
+		(pts
+			(xy 44.45 46.99) (xy 44.45 49.53)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "bbafe1ac-9ec5-444e-8bc2-b50b478062b1")
 	)
 	(wire
 		(pts
@@ -5076,6 +5106,28 @@
 			)
 		)
 	)
+	(global_label "LAN9252_RESET"
+		(shape input)
+		(at 41.91 46.99 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "8e06a504-2031-4717-8e06-aafcfdd83934")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 23.9269 46.99 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+				(hide yes)
+			)
+		)
+	)
 	(global_label "TXNB"
 		(shape input)
 		(at 191.77 76.2 0)
@@ -5645,6 +5697,73 @@
 			(project "THCAD-reader+Digital-IO"
 				(path "/5597aedc-b607-407f-bbfd-31b3b298ecb1/bb884533-7795-46fd-b0b1-55ff193103ce"
 					(reference "#PWR09")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 44.45 53.34 180)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "2ac2e8dc-a4ff-4e6d-b462-43b8a153a722")
+		(property "Reference" "R22"
+			(at 44.45 53.34 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "100"
+			(at 42.418 49.784 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+			(at 46.228 53.34 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 44.45 53.34 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Resistor"
+			(at 44.45 53.34 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "ab1d8239-6d95-4cce-94fe-b54cfc25352f")
+		)
+		(pin "2"
+			(uuid "5a98f49a-aa18-4792-9f4d-95c526cf8efd")
+		)
+		(instances
+			(project "EaserCAT-7000"
+				(path "/5597aedc-b607-407f-bbfd-31b3b298ecb1/bb884533-7795-46fd-b0b1-55ff193103ce"
+					(reference "R22")
 					(unit 1)
 				)
 			)
