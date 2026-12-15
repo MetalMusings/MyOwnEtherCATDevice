@@ -29,8 +29,8 @@ fp-info-cache
 # Exported BOM files
 *.xml
 *.csv
-# but the ESI file: the build makes the SII image from it
-!Firmware/lib/soes/MetalMusings_EaserCAT_THCAD_Reader.xml
+# but the ESI files: they belong in git (the build makes the SII image from them)
+!Firmware/lib/**/*.xml
 
 # Gerber outputs
 Gerbers\*
