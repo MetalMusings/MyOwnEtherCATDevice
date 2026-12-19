@@ -1,0 +1,38 @@
+<masters>
+  <master idx="0" appTimePeriod="1000000" refClockSyncCycles="1000">
+    <!-- EaserCAT 5000: LAN9252 in Digital I/O mode, no MCU, no mailbox (no CoE).
+         idx is the position on the bus. Not yet tried with linuxcnc-ethercat. -->
+    <slave idx="4" type="generic" vid="0x000004D8" pid="0x0000000D" configPdos="true" name="e5000">
+      <!-- outputs: DIGIO8-15, SM0 at 0x0F01 -->
+      <syncManager idx="0" dir="out">
+        <pdo idx="1A00">
+          <pdoEntry idx="3101" subIdx="01" bitLen="8" halType="complex">
+            <complexEntry bitLen="1" halType="bit" halPin="out-8"/>
+            <complexEntry bitLen="1" halType="bit" halPin="out-9"/>
+            <complexEntry bitLen="1" halType="bit" halPin="out-10"/>
+            <complexEntry bitLen="1" halType="bit" halPin="out-11"/>
+            <complexEntry bitLen="1" halType="bit" halPin="out-12"/>
+            <complexEntry bitLen="1" halType="bit" halPin="out-13"/>
+            <complexEntry bitLen="1" halType="bit" halPin="out-14"/>
+            <complexEntry bitLen="1" halType="bit" halPin="out-15"/>
+          </pdoEntry>
+        </pdo>
+      </syncManager>
+      <!-- inputs: DIGIO0-7, SM1 at 0x1000 -->
+      <syncManager idx="1" dir="in">
+        <pdo idx="1600">
+          <pdoEntry idx="3001" subIdx="01" bitLen="8" halType="complex">
+            <complexEntry bitLen="1" halType="bit" halPin="in-0"/>
+            <complexEntry bitLen="1" halType="bit" halPin="in-1"/>
+            <complexEntry bitLen="1" halType="bit" halPin="in-2"/>
+            <complexEntry bitLen="1" halType="bit" halPin="in-3"/>
+            <complexEntry bitLen="1" halType="bit" halPin="in-4"/>
+            <complexEntry bitLen="1" halType="bit" halPin="in-5"/>
+            <complexEntry bitLen="1" halType="bit" halPin="in-6"/>
+            <complexEntry bitLen="1" halType="bit" halPin="in-7"/>
+          </pdoEntry>
+        </pdo>
+      </syncManager>
+    </slave>
+  </master>
+</masters>

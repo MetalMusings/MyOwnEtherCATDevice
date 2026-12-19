@@ -31,6 +31,8 @@ fp-info-cache
 *.csv
 # but the ESI files: they belong in git (the build makes the SII image from them)
 !Firmware/lib/**/*.xml
+# and the LinuxCNC configuration
+!Firmware/ethercat-conf.xml
 
 # Gerber outputs
 Gerbers\*
