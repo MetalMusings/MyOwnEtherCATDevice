@@ -12,7 +12,7 @@ For ferrite beads marked BLM18EG221SN1D - you can use any generic "ferrite bead 
 
 RJ45 connectors must include "magnetics" and be configured in this way\
 ![RJ45 Symbol](Utils/Pictures/RJ45-magnetics.png)\
-I have used PulseJack JN0011D01BNL (and most likely a chinese knockoff) and it works fine, but any jack that meets the diagram above will work.
+I have used PulseJack J0011D01BNL (and most likely a chinese knockoff) and it works fine, but any jack that meets the diagram above will work.
 
 The EtherCAT ICs are from aliexpress. There are quite a few sellers that have the LAN9252i/PT and the Ax58100 (LAN9252/PT and LAN9252V/PT are also possible, temperature range differs). Afaik, there is only one variant of the Ax58100 - AX58100LT. The LAN9252 is generally available, the Ax58100 is more of a challenge but check aliexpress.
 
