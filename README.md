@@ -30,6 +30,12 @@ There are accompanying git branches. For example, for video 8 you can check out 
 Video8 branch to get the software tree in the state at the video.
 More info on the videos, which are now more of historical interest, but also a bit of learning by following [this link](Videos.md)
 
+December 2026 updates come after a review by Claude. Some issues were fixed in the firmware,
+you are advised to update. The E3000 has been upgraded to CiA 402 profile. A new hardware
+version is made with improved output current capabilities and a true 0-10V vfd interface.
+Several of the other cards have a hardware update to allow writing of EEPROM directly
+from the MCU. No more TwinCAT needed.
+
 And of course, this work builds on the work of many others. This would not be possible without their work. 
 I'm just reusing what they did and maybe expanding on it.
 
@@ -45,9 +51,28 @@ synchronization between the linuxcnc servo-loop and the ESC DC loop.
 I don't remember the status of it anymore, it was some time ago I worked with it.
 The main thing was that it lacked optocouplers and isolation for the external signals.
 
+Go with the E3001 if you consider this.
+
+## EaserCAT 3001 - All in one CiA 402 board with Ax58100
+
+![Picture of EaserCAT 3001 board](Utils/Pictures/EaserCAT-3001.png)
+
+This card is an evolution of the EaserCAT 3000. It is now a CiA 402 profile drive.
+It features four stepper driver outputs, input for a THCAD arc voltage card, an incremental encoder counter, 
+a 0-10V vfd interface; plus some 4 I/O for any possible extension. The IOs are isolated from the MCU.
+
+The firmware now makes it a four-axis CiA402 stepper drive (ETG.6010, csp and csv, product code
+0x3402): see [CiA402.md](Cards/EaserCAT-3000-Digital-Stepper-Analog-Encoder-Frequency/Firmware/CiA402.md).
+A LinuxCNC configuration for linuxcnc-ethercat and the IgH kernel master is in
+[linuxcnc/configs/axis-cia402](Cards/EaserCAT-3000-Digital-Stepper-Analog-Encoder-Frequency/linuxcnc/configs/axis-cia402/).
+
+[Link here](Cards/EaserCAT-3001-Digital-Stepper-Analog-Encoder-Frequency/)
+
 ## EaserCAT 3000 - All in one board with Ax58100
 
 ![Picture of EaserCAT 3000 board](Utils/Pictures/EaserCAT-3000.png)
+
+Use the 3001 if you consider this.
 
 This card is an evolution of the EaserCAT 2000 and was intended to be used in my plasma cutter.
 It features four stepper driver outputs, input for a THCAD arc voltage card, an encoder, 
@@ -71,24 +96,14 @@ A LinuxCNC configuration for linuxcnc-ethercat and the IgH kernel master is in
 
 ![Picture of EaserCAT 4000 board](Utils/Pictures/EaserCAT-4000.png)
 
-Faced with the problems with the EaserCAT 3000 board, and still wanting to use EtherCAT 
-in my upcoming plasma cutter, I made this board whos single purpose is to read 
-the PWM frequency from Mesa's THCAD board.\
-The THCAD board reads the voltage between 
-the plasma torch and the workpiece which is around 100V. Highly isolated, and with 
-a voltage to frequency converter it delivers a differential pwm signal. 
-The frequency of this signal can be related to the voltage.\
-That's what is needed for linuxcnc torch height control.
+I made this board whos single purpose is to read the PWM frequency from Mesa's THCAD board.
 
-In the tests on the bench this can read at least up to 200 kHz, but its's better to be below 100 kHz.
-The THCAD has a frequency divider one can set to make the frequency range nicely match this.
-It seems to work fine so far. 
-Implementation is with interrupts. \
-A better option would have been to use TIM2's PWM_INPUT function, which can work with several MHz frequency. 
-I tried the PWM_INPUT method a lot but couldn't get it to work. The current method still works, though.
-If time and interests are in phase with the moon, I might look at PWM_INPUT again.
+The THCAD board reads the voltage between the plasma torch and the workpiece, around 100V. 
+Highly isolated, and with  a voltage to frequency converter it delivers a differential pwm signal. 
+The frequency of this signal can be related to the voltage.
+That's what's needed for linuxcnc torch height control.
 
-This board is now relegated to history, replaced by the EaserCAT-6000.
+The board works, but is relegated to history, replaced by the EaserCAT-6000.
 
 [Link here](Cards/EaserCAT-4000-THCAD-Reader/)
 
@@ -101,17 +116,12 @@ limit switches and some other switches around the plasma torch. And to switch on
 It's a single LAN9252, configured for local IO. Optocouplers are attached to IO pins for isolation.
 It has been tested on the bench, it works with TwinCAT.
 
-HOWEVER, it doesn't work, and will not work, with linuxcnc. As I've learned,
-the IgH EtherCAT master needs a CoE client (CANopen over EtherCAT).
-The LAN9252 in DIO mode is only an EtherCAT client and can't be turned
-into a CoE client. And the IgH EtherCAT application interface for real-time
-communication can not be downgraded to work with a pure EtherCAT client,
-it requires a CoE client.
-
-To add CoE functionality means to add number of objects at certain positions
-in the client and that can not be done to the LAN9252. It is what it is.
-In a setup with LAN9252 with MCU, those objects are created in the firmware,
-so there it works.
+I recently learned how to interface it to LinuxCNC, the code and details are here.
+Tested to work in LinuxCNC. However, the board has a very basic design and would
+need a re-design of the I/O circuitry before real use. That can relatively easy
+be done. If you consider that path, check out the Ax58100 that is on a different
+level regarding user functions. You can make a high-performance stepper generator
+without any MCU. Just saying.
 
 This board is now relegated to history, replaced by the EaserCAT-6000.
 
@@ -119,18 +129,19 @@ This board is now relegated to history, replaced by the EaserCAT-6000.
 
 ![Picture of EaserCAT 6000 board](Utils/Pictures/EaserCAT-6000.png)
 
-Finally, a card that's actually used in a real system. This card is used in my plasma cutter. 
+Finally, a card that was actually used in a real system. This card was used in my plasma cutter. 
 It has 12 digital inputs, 4 digital outputs and a frequency counter to get
 the input from Mesa's THCAD (reader of voltage between plasma nozzle and workpiece).\
 All digital IOs are opto-isolated and the frequency input uses a RS-485 receiver.
 
-In the plasma cutter, it does the job. There are three ECT60 stepper motor drivers.
-And the EaserCAT-6000 card. It handles limit switches for X, Y and Z, floating switch,
+In the plasma cutter, it did the job. There are three ECT60 stepper motor drivers.
+And the EaserCAT-6000 card. It handled limit switches for X, Y and Z, floating switch,
 break-away switch, and plasma Arc OK signal. There is room for e-stop and other switches.\
 The plasma torch is switched on using one of the digital outputs.\
 THCAD is an older model with full voltage input. Frequency divider is set to 1/32.
 
-This board replaces EaserCAT-4000 and EaserCAT-5000. 
+This board replaced EaserCAT-4000 and EaserCAT-5000. 
+But see the E7000.
 
 ![Inside the cabinet](Utils/Pictures/EaserCAT-6000-in-cabinet.png)
 
@@ -175,7 +186,7 @@ Pay attention to the polarity when connecting the plasma voltage leads the THTIC
 
 The experience with these cards has been very good. I used the THTIC a lot, cutting for at least an hour of cutting time, with THC enabled and active. A status variable shows that it has been working the whole time, no stops or resets. After that I switched to the THTIC2 card and have been using that since. Works really well.
 
-## THCLIP Enable ohmic sensing with the IPTM-60 torch
+## THCLIP Enable ohmic sensing with the IPTM-60/80 torch
 
 This is for the torches known as IPT-60 PT-60 S45 IPTM-60 IPTM-80 and many more that have blowback start with the torch tip exposed and normally shortened to the torch electrode. Normally this torch can't use ohmic sensing since all parts are connected to ground. At least on my machine, a Herocut 8000, the blowback start cable from the torch can be cut during sensing. This enables ohmic sensing and it continues to operate in other situations.
 

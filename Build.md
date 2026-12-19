@@ -20,9 +20,18 @@ The pcb needs to be ordered. Consider using a solder stencil - but hey it's up t
 
 ## EEPROM
 
-You need to fill the EEPROM with valid contents before putting it on the pcb. It  is actually mandatory, the EtherCAT IC will not start with an empty EEPROM, or with a non-valid content. It doesn't have to be for a real EtherCAT slave, because the first thing you will do when the card works is to upload the correct contents using TwinCAT. Any valid EEPROM content.
+You need to fill the EEPROM with valid contents before putting it on the pcb. Several ways are possible.
+When you first connect the card to the LinuxCNC ethercat bus, it looks like it id doesn't work.
+But the communcation part of the device, the ESC, works enough that you can download eeprom.
 
+ethercat -p <n> sii_write <eeprom.bin.file>
+
+You can also program the eeprom before soldering it in place.
 There is a small Arduino program [Link here](Utils/EEPROM_store_valid/) that helps to fill the empty EEPROM. Follow the link.
+A user contributed software for eeprom programming is here https://github.com/bokic/ezp2019
+
+Note that newer hardware revisions of the boards have eeprom programming built in. Initial eeprom is programmed by the MCU,
+updates to EEPROM is handled by the MCU program automatically. No more MCU program - EEPROM contents out of sync.
 
 ## Populating the pcb
 
@@ -47,15 +56,6 @@ Gree led status - Blinking pattern indicates EtherCAT state (init, op, etc.)
 LAN9252\
 There is no indication.
 
-## Hookup to TwinCAT
-
-Install TwinCAT/XAE\
-Ethernet cable\
-Network interface assignment\
-scan\
-free-run\
-download EEPROM contents
-
 ## Build and download firmware
 
 vscode\
@@ -63,8 +63,10 @@ platformio\
 open folder\
 Build and upload\
 
-## Twincat verification
-
 ## Linuxcnc
+
+ethercat -p <n> sii_write <eeprom.bin.file>
+ethercat rescan
+ethercat slaves
 
 ## Modifying the firmware
