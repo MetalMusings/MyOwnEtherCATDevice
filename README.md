@@ -5,27 +5,27 @@ This repository contains the EtherCAT devices I have designed, built and put in 
 Everything should be here: 
 - Schematics, PCB layouts, and what is needed to build the boards.
 - Software tools to create an ESI-file and program the ESC eeprom. 
-- Software tools to create the application running on a STM32F407VG.
+- Software tools to create the application running on an STM32F407VG.
 - A big learning curve is hidden in here as well
 
 I have (so far) used two different ESC ICs: LAN9252 and Ax58100. 
 Both work, I can't really see a difference. 
 The Ax58100 has a leg spacing of 0.4 mm, 0.5 mm for the LAN9252, if that matters.
-On paper the Ax58100 has more builtin functionality like stepper motor drivers,
+On paper the Ax58100 has more built-in functionality like stepper motor drivers,
 but the documentation is lacking. Or my understanding of the documentation is lacking.
 The Ax58100 supposedly has more efficient access to registers and data.
 The indirection scheme is the main objection to using LAN9252, I have read.
-The LAN9252 is the true and tested IC of the two. If you don't know, go for the LAN9252.
+The LAN9252 is the tried and tested IC of the two. If you don't know, go for the LAN9252.
 
 The EtherCAT cards, which I call EaserCAT cards, use an EtherCAT chip and a normal MCU.
-I have used the STM32F407VGT6. The EaserCAT chip does the network talk and other 
+I have used the STM32F407VGT6. The EtherCAT chip does the network talk and other 
 EtherCAT things. The STM32 does the application things, like reading and setting pins high or low,
-reading encoder inputs, generate stepper motor pulses and other interesting applications one can think of.
+reading encoder inputs, generating stepper motor pulses and other interesting applications one can think of.
 There is a narrow interface between the two: SPI and a couple of lines for synchronization.
-Any decent MCU can do that, it doesn't have to be a STM32F407VGT6. I have tested with a esp32 with success.
+Any decent MCU can do that, it doesn't have to be an STM32F407VGT6. I have tested with an ESP32 with success.
 Feel free to experiment with other processors.
 
-I learned most of what I know about EtherCAT through a number of Youtube videos I made.
+I learned most of what I know about EtherCAT through a number of YouTube videos I made.
 There are accompanying git branches. For example, for video 8 you can check out the
 Video8 branch to get the software tree in the state at the video.
 More info on the videos, which are now more of historical interest, but also a bit of learning by following [this link](Videos.md)
@@ -62,9 +62,9 @@ It features four stepper driver outputs, input for a THCAD arc voltage card, an 
 a 0-10V vfd interface; plus some 4 I/O for any possible extension. The IOs are isolated from the MCU.
 
 The firmware now makes it a four-axis CiA402 stepper drive (ETG.6010, csp and csv, product code
-0x3402): see [CiA402.md](Cards/EaserCAT-3000-Digital-Stepper-Analog-Encoder-Frequency/Firmware/CiA402.md).
+0x3001): see [CiA402.md](Cards/EaserCAT-3001-Digital-Stepper-Analog-Encoder-Frequency/Firmware/CiA402.md).
 A LinuxCNC configuration for linuxcnc-ethercat and the IgH kernel master is in
-[linuxcnc/configs/axis-cia402](Cards/EaserCAT-3000-Digital-Stepper-Analog-Encoder-Frequency/linuxcnc/configs/axis-cia402/).
+[linuxcnc/configs/axis-cia402](Cards/EaserCAT-3001-Digital-Stepper-Analog-Encoder-Frequency/linuxcnc/configs/axis-cia402/).
 
 [Link here](Cards/EaserCAT-3001-Digital-Stepper-Analog-Encoder-Frequency/)
 
@@ -96,10 +96,10 @@ A LinuxCNC configuration for linuxcnc-ethercat and the IgH kernel master is in
 
 ![Picture of EaserCAT 4000 board](Utils/Pictures/EaserCAT-4000.png)
 
-I made this board whos single purpose is to read the PWM frequency from Mesa's THCAD board.
+I made this board whose single purpose is to read the PWM frequency from Mesa's THCAD board.
 
 The THCAD board reads the voltage between the plasma torch and the workpiece, around 100V. 
-Highly isolated, and with  a voltage to frequency converter it delivers a differential pwm signal. 
+Highly isolated, and with a voltage to frequency converter it delivers a differential pwm signal. 
 The frequency of this signal can be related to the voltage.
 That's what's needed for linuxcnc torch height control.
 
@@ -116,14 +116,16 @@ limit switches and some other switches around the plasma torch. And to switch on
 It's a single LAN9252, configured for local IO. Optocouplers are attached to IO pins for isolation.
 It has been tested on the bench, it works with TwinCAT.
 
-I recently learned how to interface it to LinuxCNC, the code and details are here.
+I recently learned how to interface it to LinuxCNC.
 Tested to work in LinuxCNC. However, the board has a very basic design and would
-need a re-design of the I/O circuitry before real use. That can relatively easy
+need a re-design of the I/O circuitry before real use. That can relatively easily
 be done. If you consider that path, check out the Ax58100 that is on a different
 level regarding user functions. You can make a high-performance stepper generator
 without any MCU. Just saying.
 
 This board is now relegated to history, replaced by the EaserCAT-6000.
+
+[Link here](Cards/EaserCAT-5000-Digital-8In-8Out-LAN9252-only/)
 
 ## EaserCAT 6000 - Digital IO and frequency input
 
@@ -132,7 +134,7 @@ This board is now relegated to history, replaced by the EaserCAT-6000.
 Finally, a card that was actually used in a real system. This card was used in my plasma cutter. 
 It has 12 digital inputs, 4 digital outputs and a frequency counter to get
 the input from Mesa's THCAD (reader of voltage between plasma nozzle and workpiece).\
-All digital IOs are opto-isolated and the frequency input uses a RS-485 receiver.
+All digital IOs are opto-isolated and the frequency input uses an RS-485 receiver.
 
 In the plasma cutter, it did the job. There are three ECT60 stepper motor drivers.
 And the EaserCAT-6000 card. It handled limit switches for X, Y and Z, floating switch,
@@ -152,7 +154,7 @@ A few weeks later and I've used this card in the plasma cutter for quite a bit o
 ## EaserCAT Torch Height Control - EaserCAT 7000 with THTIC and THTIC2
 
 Actually something useful again - not one, but two, plasma torch voltage readers.
-They replace the THCAD board and comes with the entire chain from voltage reading to the introduction of a calibrated voltage to linuxcnc for use in QtPlasmaC. 
+They replace the THCAD board and come with the entire chain from voltage reading to the introduction of a calibrated voltage to linuxcnc for use in QtPlasmaC. 
 
 Let's start with the plasma cutter. There is either a THTIC or THTIC2 mini-board, which reads the plasma torch voltage, and through a voltage divider lowers it to about 2 Volts during cutting. This voltage is converted by an analog to digital converter and feeds the digitized voltage to the EaserCAT 7000 board via an I2C bus (cable). The EaserCAT 7000 board makes the voltage available both as the raw read voltage for further scaling, or as a calibrated voltage using entered calibration constants.
 
@@ -160,7 +162,7 @@ The plasma torch voltage is DCEN - DC Electrode Negative. The workpiece ground i
 With ground as the reference voltage, the plasma torch voltage ranges between 0 V and -200 V.
 An inverting operational amplifier switches the polarity for the ADC. The ground planes on the circuit board are connected to the workpiece ground.
 
-An important feature of THCTIC and THCTIC2 is that the plasma voltage side is isolated from the linuxcnc signal side. The isolation level is better than 1.5 kV. This is achieved by an I2C isolator and an isolated DC-DC converter. The difference between the two cards is the choice of ADC. THTIC uses MCP3221 and THTIC2 uses ADS1014. Both are 12-bit analog to digital converters, ADS1014 is perhaps an 11-bit, both with sampling rates around 3 kHz. A newly measured voltage value can be obtained every 1 ms. Of course you only choose one of the two. Since it seemed pretty easy when I did it, I made two different ones. Always good to have options.
+An important feature of THTIC and THTIC2 is that the plasma voltage side is isolated from the linuxcnc signal side. The isolation level is better than 1.5 kV. This is achieved by an I2C isolator and an isolated DC-DC converter. The difference between the two cards is the choice of ADC. THTIC uses MCP3221 and THTIC2 uses ADS1014. Both are 12-bit analog to digital converters, ADS1014 is perhaps an 11-bit, both with sampling rates around 3 kHz. A newly measured voltage value can be obtained every 1 ms. Of course you only choose one of the two. Since it seemed pretty easy when I did it, I made two different ones. Always good to have options.
 
 The boards are relatively small, 42x30 mm. Voltage 5V in, current less than 10 mA. I2C Data and clock. 
 
@@ -179,16 +181,16 @@ EaserCAT-7000 is an EaserCAT-6000 board where the THCAD frequency input has been
 There are twelve digital inputs and four digital outputs.
 
 Currently the EaserCAT-7000 can handle two I2C voltage readers, on different I2C addresses.\
-Configuration of the connected I2C devices is done by setting the voltage reader type in SDOs 0x2000:1 and 0x2001:1 for device 1 and 2. The I2C device type is set to 0 by default. A zero means no I2C ADC. Entering a 1 in 0x2000:0 selects the MCP3221, and a 2 in 0x2000:0 selects the ADS1014.\
+Configuration of the connected I2C devices is done by setting the voltage reader type in SDOs 0x2000:1 and 0x2001:1 for device 1 and 2. The I2C device type is set to 0 by default. A zero means no I2C ADC. Entering a 1 in 0x2000:1 selects the MCP3221, and a 2 in 0x2000:1 selects the ADS1014.\
 The I2C address for the ADC is written into SDOs 0x2000:2 and 0x2001:2. The address for the MCP3221 is selected when it is purchased - there are 8 different models each with a different I2C address 0x48-0x4f. The THTIC2 board has the address fixed at 0x48; can be modified during pcb assembly to 0x49 quite easily - check datasheet. Short version is to cut Addr-Gnd and add Addr-Vcc.
 
-Pay attention to the polarity when connecting the plasma voltage leads the THTIC and THTIC2. Varc+ must have higher voltage potential the Varc- (as one would expect). The voltage divisor may need to be adjusted, there is now one 100 kOhm resistor and a 2.2 kOhm resistor, which brings down 100 V to around 2 V. Adjust as needed. For high voltage, pay attention to the max allowed voltage of the resistor. The ADC likes to have around 2-3 Volts when cutting.
+Pay attention to the polarity when connecting the plasma voltage leads to the THTIC and THTIC2. Varc+ must have higher voltage potential than Varc- (as one would expect). The voltage divider may need to be adjusted, there is now one 100 kOhm resistor and a 2.2 kOhm resistor, which brings down 100 V to around 2 V. Adjust as needed. For high voltage, pay attention to the max allowed voltage of the resistor. The ADC likes to have around 2-3 Volts when cutting.
 
 The experience with these cards has been very good. I used the THTIC a lot, cutting for at least an hour of cutting time, with THC enabled and active. A status variable shows that it has been working the whole time, no stops or resets. After that I switched to the THTIC2 card and have been using that since. Works really well.
 
 ## THCLIP Enable ohmic sensing with the IPTM-60/80 torch
 
-This is for the torches known as IPT-60 PT-60 S45 IPTM-60 IPTM-80 and many more that have blowback start with the torch tip exposed and normally shortened to the torch electrode. Normally this torch can't use ohmic sensing since all parts are connected to ground. At least on my machine, a Herocut 8000, the blowback start cable from the torch can be cut during sensing. This enables ohmic sensing and it continues to operate in other situations.
+This is for the torches known as IPT-60 PT-60 S45 IPTM-60 IPTM-80 and many more that have blowback start with the torch tip exposed and normally shorted to the torch electrode. Normally this torch can't use ohmic sensing since all parts are connected to ground. At least on my machine, a Herocut 8000, the blowback start cable from the torch can be cut during sensing. This enables ohmic sensing and it continues to operate in other situations.
 
 ![THCLIP](Utils/Pictures/THCLIP1.png)
 
@@ -198,7 +200,7 @@ I tried at first to use the normal Arc voltage reader to detect any contact betw
 
 I put a second voltage reader THTIC2 close to the THCLIP and measure the 24V applied after the relay. Monitoring this voltage turns out to be reliable and makes the ohmic sensing work really well.
 
-I have made an adaptation to the EaserCAT 7000 to handle the contact. The relay has a short, some 10 msecs, setup time. The read voltage must therefor first go above the voltage limit before it starts to scan for the voltage to go below the voltage limit which indicates contact.
+I have made an adaptation to the EaserCAT 7000 to handle the contact. The relay has a short, some 10 msecs, setup time. The read voltage must therefore first go above the voltage limit before it starts to scan for the voltage to go below the voltage limit which indicates contact.
 
 The Trafimet torch hose connectors are called FY0022 and FY0023. The relay is a 24V 40A standard car relay. Check out the Kicad schematics for the other parts.
 
