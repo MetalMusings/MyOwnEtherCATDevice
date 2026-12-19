@@ -1,0 +1,14 @@
+# Text files are stored with LF, also when edited on Windows.
+# Files already in git with CRLF are left as they are.
+* text=auto eol=lf
+
+# Never convert these
+*.bin binary
+*.odp binary
+*.ods binary
+*.pdf binary
+*.png binary
+*.jpg binary
+*.zip binary
+*.step binary
+*.stl binary
