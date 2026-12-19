@@ -31,6 +31,7 @@ fp-info-cache
 *.csv
 # but the ESI files: they belong in git (the build makes the SII image from them)
 !Firmware/lib/**/*.xml
+!Dig_8IN_8OUT.xml
 # and the LinuxCNC configuration
 !Firmware/ethercat-conf.xml
 
